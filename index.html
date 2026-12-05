@@ -1,1 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تولدت مبارک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Vazirmatn:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine-deep: #1d0916;
+    --wine: #4a1230;
+    --petal: #fbe4e0;
+    --rose: #e58fa3;
+    --gold: #f3c987;
+    --wax: #f7eadf;
+    --ink: #fdf1ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse at 50% 22%, var(--wine) 0%, #2f0d22 45%, var(--wine-deep) 100%);
+    color: var(--ink);
+    font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+  }
+  .stage {
+    width: 100%;
+    max-width: 520px;
+    padding: 56px 28px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
 
+  /* ---------- Candle ---------- */
+  .candle {
+    position: relative;
+    width: 64px;
+    height: 190px;
+    margin-bottom: 36px;
+    flex-shrink: 0;
+  }
+  .glow {
+    position: absolute;
+    top: -70px;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    margin-left: -150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(243,201,135,.42) 0%, rgba(243,201,135,.12) 40%, transparent 68%);
+    opacity: 0;
+    transform: scale(.4);
+    transition: opacity 1.6s ease, transform 1.6s ease;
+    pointer-events: none;
+  }
+  .wax {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 64px;
+    height: 140px;
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(90deg, #e9d5c7 0%, var(--wax) 40%, #f9f0e8 55%, #e3cdbf 100%);
+    box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+  .wax::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 14px;
+    border-radius: 10px 10px 50% 50% / 10px 10px 8px 8px;
+    background: rgba(255,255,255,.35);
+  }
+  .wick {
+    position: absolute;
+    bottom: 140px;
+    left: 50%;
+    width: 3px;
+    height: 16px;
+    margin-left: -1.5px;
+    background: #2a1a1a;
+    border-radius: 2px;
+  }
+  .flame {
+    position: absolute;
+    bottom: 152px;
+    left: 50%;
+    width: 26px;
+    height: 46px;
+    margin-left: -13px;
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    background: radial-gradient(ellipse at 50% 78%, #fffbe8 0%, #ffe39a 30%, #f7a94b 62%, rgba(240,120,50,.0) 100%);
+    box-shadow: 0 0 22px 8px rgba(255,190,100,.55);
+    transform-origin: 50% 100%;
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .8s ease;
+  }
+  .opened .flame {
+    transform: scale(1);
+    opacity: 1;
+    animation: flicker 2.4s ease-in-out 1.1s infinite;
+  }
+  .opened .glow { opacity: 1; transform: scale(1); }
+
+  @keyframes flicker {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    18% { transform: scale(1.05, .95) rotate(-2deg); }
+    37% { transform: scale(.96, 1.06) rotate(1.5deg); }
+    58% { transform: scale(1.04, .97) rotate(-1deg); }
+    80% { transform: scale(.98, 1.04) rotate(2deg); }
+  }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .intro p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--petal);
+    opacity: .85;
+    margin-bottom: 22px;
+  }
+  .btn {
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #3a0f26;
+    background: linear-gradient(180deg, #f9dca4, var(--gold));
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 34px;
+    min-height: 48px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(243,201,135,.28);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible, .music:focus-visible {
+    outline: 3px solid var(--rose);
+    outline-offset: 3px;
+  }
+  .opened .intro {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+    transition: opacity .6s ease, transform .6s ease, visibility 0s .6s;
+  }
+
+  /* ---------- Message ---------- */
+  .message { display: none; width: 100%; }
+  .opened .message { display: block; }
+
+  .line {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .opened .line {
+    animation: rise 1.3s ease forwards;
+    animation-delay: calc(var(--i) * 1.5s + 1s);
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: none; }
+  }
+
+  .salutation {
+    font-size: 1.25rem;
+    line-height: 2;
+    color: var(--petal);
+    margin-bottom: 4px;
+  }
+  .title {
+    font-family: "Aref Ruqaa", "Vazirmatn", Tahoma, serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 15vw, 4.6rem);
+    line-height: 1.5;
+    color: var(--gold);
+    text-shadow: 0 0 32px rgba(243,201,135,.35);
+    margin-bottom: 26px;
+  }
+  .body-text {
+    font-size: 1.12rem;
+    line-height: 2.2;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .closing {
+    font-family: "Aref Ruqaa", "Vazirmatn", Tahoma, serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    line-height: 2;
+    color: var(--rose);
+    margin-top: 14px;
+  }
+
+  /* ---------- Music toggle ---------- */
+  .music {
+    position: fixed;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    left: 22px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(243,201,135,.5);
+    background: rgba(29,9,22,.7);
+    color: var(--gold);
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .opened .music { display: flex; }
+
+  /* ---------- Embers ---------- */
+  .ember {
+    position: fixed;
+    bottom: -12px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: .6; }
+    90% { opacity: .25; }
+    100% { transform: translateY(-110vh) translateX(var(--drift)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flame, .glow, .intro { transition: none; }
+    .opened .flame { animation: none; }
+    .opened .line { animation: none; opacity: 1; transform: none; }
+    .ember { display: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="stage" id="stage">
+    <div class="candle" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="wax"></div>
+      <div class="wick"></div>
+      <div class="flame"></div>
+    </div>
+
+    <section class="intro">
+      <p>یک کارت کوچک برایت ساخته‌ام.<br>برای باز کردنش، شمع را روشن کن.</p>
+      <button class="btn" id="openBtn" type="button">شمع را روشن کن</button>
+    </section>
+
+    <section class="message" aria-live="polite">
+      <p class="line salutation" style="--i:0">همسر مهربان و عزیزتر از جانم،</p>
+      <h1 class="line title" style="--i:1">تولدت مبارک!</h1>
+      <p class="line body-text" style="--i:2">با تو، هر روز زندگی‌ام رنگ تازه‌ای گرفته و هر لحظه کنارت، هدیه‌ای از آسمان است.</p>
+      <p class="line body-text" style="--i:3">دعا می‌کنم همیشه سالم، شاد و خندان باشی، چون خنده‌ی تو بزرگ‌ترین دلیل آرامش من است؛</p>
+      <p class="line closing" style="--i:4">دوستت دارم تا همیشه</p>
+    </section>
+  </main>
+
+  <p id="note" role="status" style="display:none;position:fixed;right:16px;left:90px;bottom:calc(26px + env(safe-area-inset-bottom, 0px));font-size:.85rem;line-height:1.7;color:#fbe4e0;background:rgba(29,9,22,.85);border:1px solid rgba(243,201,135,.35);border-radius:12px;padding:10px 14px;z-index:5;"></p>
+  <button class="music" id="musicBtn" type="button" aria-label="قطع یا پخش آهنگ">⏸</button>
+  <audio id="song" src="birthday-song.mp3" loop preload="auto"></audio>
+
+<script>
+  (function () {
+    var body = document.body;
+    var openBtn = document.getElementById('openBtn');
+    var musicBtn = document.getElementById('musicBtn');
+    var song = document.getElementById('song');
+
+    function makeEmbers() {
+      for (var i = 0; i < 14; i++) {
+        var e = document.createElement('span');
+        e.className = 'ember';
+        e.style.left = (Math.random() * 100) + 'vw';
+        e.style.animationDuration = (9 + Math.random() * 9) + 's';
+        e.style.animationDelay = (Math.random() * 8) + 's';
+        e.style.setProperty('--drift', ((Math.random() - 0.5) * 80) + 'px');
+        e.style.width = e.style.height = (3 + Math.random() * 4) + 'px';
+        body.appendChild(e);
+      }
+    }
+
+    var note = document.getElementById('note');
+
+    function setPlaying(isPlaying) {
+      musicBtn.textContent = isPlaying ? '⏸' : '🎵';
+    }
+
+    function showNote(text) {
+      note.textContent = text;
+      note.style.display = text ? 'block' : 'none';
+    }
+
+    function startSong() {
+      song.muted = false;
+      song.volume = 1;
+      var p = song.play();
+      if (p && p.then) {
+        p.then(function () { setPlaying(true); showNote(''); })
+         .catch(function (err) {
+           setPlaying(false);
+           showNote('آهنگ شروع نشد. دکمه‌ی 🎵 پایین صفحه را یک بار لمس کن. (' + (err && err.name ? err.name : 'error') + ')');
+         });
+      }
+    }
+
+    song.addEventListener('error', function () {
+      setPlaying(false);
+      showNote('فایل آهنگ لود نشد. اسم فایل در ریپو باید دقیقاً birthday-song.mp3 باشد.');
+    });
+
+    openBtn.addEventListener('click', function () {
+      startSong();
+      body.classList.add('opened');
+      makeEmbers();
+    });
+
+    musicBtn.addEventListener('click', function () {
+      if (song.paused) {
+        startSong();
+      } else {
+        song.pause();
+        setPlaying(false);
+      }
+    });
+  })();
+</script>
+</body>
+</html>
